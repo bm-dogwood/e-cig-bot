@@ -1,26 +1,365 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Bebas+Neue&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* E-CIG.BOT — Editorial dark dashboard. Neon cyan + amber + acid green */
+
+@theme {
+  /* Force dark always */
+  --color-background: hsl(220 30% 4%);
+  --color-foreground: hsl(180 15% 92%);
+  --color-surface: hsl(220 25% 7%);
+  --color-surface-elevated: hsl(220 22% 10%);
+  --color-surface-overlay: hsl(220 20% 13%);
+  --color-card: hsl(220 25% 7%);
+  --color-card-foreground: hsl(180 15% 92%);
+  --color-popover: hsl(220 25% 8%);
+  --color-popover-foreground: hsl(180 15% 92%);
+
+  /* Neon cyan brand */
+  --color-primary: hsl(174 100% 52%);
+  --color-primary-foreground: hsl(220 30% 4%);
+  --color-primary-glow: hsl(174 100% 65%);
+
+  /* Amber/coil */
+  --color-accent: hsl(28 100% 58%);
+  --color-accent-foreground: hsl(220 30% 4%);
+  --color-accent-glow: hsl(28 100% 70%);
+
+  /* Acid green for "approved/safe" */
+  --color-safe: hsl(140 90% 55%);
+  --color-safe-foreground: hsl(220 30% 4%);
+
+  /* Magenta for warnings/recall */
+  --color-warn: hsl(340 95% 60%);
+  --color-warn-foreground: hsl(220 30% 4%);
+
+  --color-secondary: hsl(220 20% 13%);
+  --color-secondary-foreground: hsl(180 15% 92%);
+  --color-muted: hsl(220 18% 12%);
+  --color-muted-foreground: hsl(180 8% 60%);
+  --color-destructive: hsl(0 90% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(180 20% 14%);
+  --color-border-bright: hsl(174 60% 30%);
+  --color-input: hsl(220 20% 12%);
+  --color-ring: hsl(174 100% 52%);
+
+  --radius: 0.25rem;
+
+  /* Shadows / glows */
+  --shadow-glow-primary: 0 0 40px hsl(174 100% 52% / 0.4);
+  --shadow-glow-amber: 0 0 30px hsl(28 100% 58% / 0.4);
+  --shadow-glow-warn: 0 0 30px hsl(340 95% 60% / 0.5);
+  --shadow-elevated: 0 20px 60px -20px hsl(0 0% 0% / 0.7);
+
+  /* Fonts */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Bebas Neue", "Space Grotesk", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base styles */
+* {
+  border-color: var(--color-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-background);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      hsl(174 100% 52% / 0.08),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 110%,
+      hsl(28 100% 58% / 0.06),
+      transparent
+    );
+  background-attachment: fixed;
+
+  justify-content: center;
+}
+
+::selection {
+  background: hsl(var(--color-primary) / 0.4);
+  color: var(--color-foreground);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Component utilities */
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      hsl(180 30% 20% / 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, hsl(180 30% 20% / 0.15) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility bg-grid-sm {
+  background-image: linear-gradient(
+      to right,
+      hsl(180 30% 20% / 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, hsl(180 30% 20% / 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@utility text-stroke {
+  -webkit-text-stroke: 1px var(--color-foreground);
+  color: transparent;
+}
+
+@utility panel {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-surface-elevated),
+    var(--color-surface)
+  );
+}
+
+@utility panel-glow {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-surface-elevated),
+    var(--color-surface)
+  );
+  box-shadow: inset 0 1px 0 hsl(var(--color-primary) / 0.1),
+    0 0 0 1px var(--color-border), var(--shadow-elevated);
+}
+
+@utility corner-mark {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--color-primary);
+  }
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  &::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-muted-foreground);
+}
+
+@utility chip-live {
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-safe);
+    box-shadow: 0 0 8px var(--color-safe);
+    animation: pulse-dot 1.4s ease-in-out infinite;
+  }
+}
+
+@utility scan-line {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    hsl(var(--color-primary) / 0.3),
+    transparent
+  );
+  height: 2px;
+  animation: scan 4s linear infinite;
+}
+
+@utility marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 3rem;
+}
+
+@utility marquee-track {
+  flex-shrink: 0;
+  display: flex;
+  gap: 3rem;
+  animation: marquee 40s linear infinite;
+  min-width: 100%;
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), hsl(190 100% 55%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-amber {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-warn));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow: var(--shadow-glow-primary);
+}
+
+@utility glow-amber {
+  box-shadow: var(--shadow-glow-amber);
+}
+
+@utility glow-warn {
+  box-shadow: var(--shadow-glow-warn);
+}
+
+@utility animate-float {
+  animation: float-smoke 6s ease-in-out infinite;
+}
+
+@utility animate-blink {
+  animation: ticker-blink 1.2s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes float-smoke {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
 }
